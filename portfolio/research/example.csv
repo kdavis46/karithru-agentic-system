@@ -1,0 +1,6 @@
+company,ref,title,location,salary,decision
+Bay,B20,Operations Analyst,Remote US,unlisted,review
+Harbor,A10,Analyst,Atlanta,65000,exclude duplicate
+Bay,B21,Risk Analyst,Atlanta,71000,exclude closed
+Elm,E10,Data Analyst,,72000,verify manually
+Bay,B20,Operations Analyst,Remote US,unlisted,exclude duplicate
