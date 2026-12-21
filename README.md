@@ -1,6 +1,9 @@
 # KarithruAI | Order fulfillment decisions
 
-[Project portfolio](portfolio/) · [Decision engine](decision_engine.py) · [Tests](tests/test_decision_engine.py) · [Application flow](app.py)
+**[Karl Davis · All 10 projects](https://github.com/kdavis46/karithru-agentic-system/tree/main/portfolio)**  
+[Ellie Receptionist](https://github.com/kdavis46/karithru-agentic-system/tree/main/portfolio/ellie) · [AI Research Workflow](https://github.com/kdavis46/karithru-agentic-system/tree/main/portfolio/research) · [n8n Waitlist](https://github.com/kdavis46/karithru-agentic-system/tree/main/portfolio/waitlist) · [Zayis Business Tools](https://github.com/kdavis46/karithru-agentic-system/tree/main/portfolio/zayis)
+
+[Decision engine](decision_engine.py) · [Tests](tests/test_decision_engine.py) · [Application flow](app.py)
 
 Which hardware orders can proceed automatically, and which need a person? This Python prototype checks customer status, available stock and order value before selecting an action. The core is deterministic. An operator can trace the outcome to a specific condition.
 
