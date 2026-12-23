@@ -73,3 +73,39 @@ def test_anomalous_order_value_escalation():
     decision = evaluate_order(order, customer, inventory)
 
     assert decision == "ESCALATE_RISK"
+
+
+
+def test_repeated_sku_exceeds_stock():
+    order = make_order(qty=60)
+    order.items.append(OrderItem("SKU-123", 60))
+    assert evaluate_order(order, make_customer(), make_inventory()) == "ESCALATE_INVENTORY"
+
+
+def test_exact_stock_and_multiple_skus():
+    order = make_order(qty=60)
+    order.items.extend([OrderItem("SKU-123", 40), OrderItem("B", 5)])
+    assert evaluate_order(order, make_customer(), {"SKU-123": 100, "B": 5}) == "APPROVE"
+
+
+def test_invalid_quantity_cannot_offset_demand():
+    for qty in [0, -20, 1.2, True]:
+        order = make_order(qty=qty)
+        order.items.append(OrderItem("SKU-123", 100))
+        assert evaluate_order(order, make_customer(), make_inventory()) == "ESCALATE_INVENTORY"
+
+
+def test_empty_order():
+    order = make_order()
+    order.items.clear()
+    assert evaluate_order(order, make_customer(), {}) == "ESCALATE_INVENTORY"
+
+
+def test_threshold_boundaries():
+    customer = make_customer(avg_order_value=100000)
+    assert evaluate_order(make_order(250000), customer, make_inventory()) == "ESCALATE_RISK"
+    assert evaluate_order(make_order(30000), make_customer(), make_inventory()) == "APPROVE"
+
+
+def test_customer_review_precedes_inventory():
+    assert evaluate_order(make_order(qty=0), make_customer(False), {}) == "ESCALATE_CUSTOMER"
